@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+/* ===== FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --cyan: #00f0ff;
+  --magenta: #ff00ff;
+  --purple: #7000ff;
+  --green: #00ff88;
+  --bg-dark: #0a0a0f;
+  --bg-mid: #14141f;
+  --bg-card: #1a1a2e;
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-dark);
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide cursor only on non-touch */
+@media (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+@media (pointer: coarse) {
+  body { cursor: auto !important; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--cyan), var(--purple));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--cyan), var(--magenta));
+}
+
+/* ===== SELECTION ===== */
+::selection { background: rgba(0,240,255,0.3); color: white; }
+
+/* ===== FOCUS ===== */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+
+/* ===== GLOW TEXTS ===== */
+.glow-text {
+  color: white;
+  text-shadow: 0 0 10px rgba(0,240,255,0.9), 0 0 25px rgba(0,240,255,0.5), 0 0 50px rgba(0,240,255,0.2);
+}
+.glow-text-purple {
+  color: white;
+  text-shadow: 0 0 10px rgba(112,0,255,0.9), 0 0 25px rgba(112,0,255,0.5), 0 0 50px rgba(112,0,255,0.2);
+}
+.glow-text-magenta {
+  color: white;
+  text-shadow: 0 0 10px rgba(255,0,255,0.9), 0 0 25px rgba(255,0,255,0.5), 0 0 50px rgba(255,0,255,0.2);
+}
+
+/* ===== GLASS ===== */
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.glass-strong {
+  background: rgba(26,26,46,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== NEON BORDERS ===== */
+.neon-border {
+  border: 1px solid rgba(0,240,255,0.25);
+  box-shadow: 0 0 12px rgba(0,240,255,0.08), inset 0 0 12px rgba(0,240,255,0.03);
+}
+.neon-box-cyan {
+  box-shadow: 0 0 25px rgba(0,240,255,0.6), 0 0 50px rgba(0,240,255,0.3), 0 0 90px rgba(0,240,255,0.1), inset 0 0 20px rgba(0,240,255,0.1);
+}
+.neon-box-magenta {
+  box-shadow: 0 0 25px rgba(255,0,255,0.6), 0 0 50px rgba(255,0,255,0.3), inset 0 0 20px rgba(255,0,255,0.1);
+}
+.neon-line {
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  box-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan);
+}
+
+/* ===== ANIMATED BORDER ===== */
+.animated-border {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta), var(--cyan));
+  background-size: 300% 100%;
+  animation: borderFlow 3s linear infinite;
+}
+.animated-border-content {
+  background: var(--bg-dark);
+  border-radius: 8.5px;
+  position: relative;
+  z-index: 1;
+}
+@keyframes borderFlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+
+/* ===== ROTATING BORDER ===== */
+@property --rotation { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.rotating-border { position: relative; }
+.rotating-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(var(--rotation, 0deg), var(--cyan), var(--purple), var(--magenta));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorder 4s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+@keyframes rotateBorder { from { --rotation: 0deg; } to { --rotation: 360deg; } }
+
+/* ===== PATTERNS ===== */
+.hex-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300f0ff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.grid-bg {
+  background-image: linear-gradient(rgba(0,240,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.scanlines {
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+  pointer-events: none;
+}
+
+/* ===== CYBER BUTTON ===== */
+.cyber-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  background: transparent;
+  border: 1.5px solid var(--cyan);
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.cyber-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  transform: translateX(-100%) skewX(-15deg);
+  transition: transform 0.4s ease;
+  z-index: 0;
+}
+.cyber-btn:hover::before { transform: translateX(0) skewX(-15deg); }
+.cyber-btn:hover { color: #000; box-shadow: 0 0 30px rgba(0,240,255,0.5); }
+.cyber-btn > * { position: relative; z-index: 1; }
+.cyber-btn span { position: relative; z-index: 1; }
+@media (max-width: 768px) { .cyber-btn { clip-path: none; border-radius: 8px; } }
+
+/* ===== BEAM EFFECT ===== */
+.beam-effect { position: relative; overflow: hidden; }
+.beam-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.12) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.beam-effect:hover::after { left: 125%; }
+
+/* ===== ENERGY PULSE ===== */
+.energy-pulse { animation: energyPulse 2.5s ease-in-out infinite; }
+@keyframes energyPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; filter: brightness(1.5); } }
+
+/* ===== PULSE GLOW ===== */
+.pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,240,255,0.4), 0 0 40px rgba(112,0,255,0.2); }
+  50% { box-shadow: 0 0 40px rgba(0,240,255,0.8), 0 0 80px rgba(112,0,255,0.4); }
+}
+
+/* ===== HOVER GLOW ===== */
+.hover-glow { transition: box-shadow 0.3s ease, transform 0.3s ease; }
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(0,240,255,0.15), 0 0 60px rgba(112,0,255,0.1);
+  transform: translateY(-3px);
+}
+
+/* ===== SHIMMER ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ===== SCROLLBAR HIDE ===== */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== FOCUS VISIBLE ENHANCEMENT ===== */
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ===== IMAGE LOADING SKELETON ===== */
+img[loading="lazy"] {
+  background: linear-gradient(90deg, #1a1a2e 25%, #2a2a3e 50%, #1a1a2e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ===== FILM GRAIN OVERLAY ===== */
+/* SVG-based noise — zero external assets, pure CSS cinematic texture */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9989;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grainShift 0.12s steps(1) infinite;
+}
+@keyframes grainShift {
+  0%  { background-position: 0 0; }
+  10% { background-position: -5% -10%; }
+  20% { background-position: -15% 5%; }
+  30% { background-position: 7% -25%; }
+  40% { background-position: -5% 25%; }
+  50% { background-position: -15% 10%; }
+  60% { background-position: 15% 0%; }
+  70% { background-position: 0 15%; }
+  80% { background-position: 3% 35%; }
+  90% { background-position: -10% 10%; }
+  100%{ background-position: 0 0; }
+}
+
+/* ===== SCANLINE HERO EFFECT ===== */
+.scanlines-hero {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.06) 3px,
+    rgba(0,0,0,0.06) 4px
+  );
+  pointer-events: none;
+  animation: scanDrift 8s linear infinite;
+}
+@keyframes scanDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 0 100vh; }
+}
+
+/* ===== MAGNETIC BUTTON GLOW ON HOVER ===== */
+.magnetic-glow:hover {
+  filter: drop-shadow(0 0 12px rgba(0,240,255,0.4));
+}
+
+/* ===== SECTION FADE-UP BASE ===== */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== DEPTH CARD SHADOW ===== */
+.depth-card {
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.3),
+    0 8px 16px rgba(0,0,0,0.2),
+    0 24px 48px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(255,255,255,0.04);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+.depth-card:hover {
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.35),
+    0 16px 32px rgba(0,0,0,0.25),
+    0 40px 64px rgba(0,0,0,0.2),
+    0 0 0 1px rgba(0,240,255,0.12),
+    0 0 40px rgba(0,240,255,0.06);
+  transform: translateY(-4px);
+}
+
+/* ===== NEON TEXT FLICKER ===== */
+.neon-flicker {
+  animation: neonFlicker 4s ease-in-out infinite;
+}
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(0,240,255,0.9), 0 0 25px rgba(0,240,255,0.5);
+  }
+  20%, 24%, 55% {
+    opacity: 0.6;
+    text-shadow: none;
+  }
+}
+
+/* ===== GLOW PULSE RING ===== */
+@keyframes glowRing {
+  0%   { box-shadow: 0 0 0 0 rgba(0,240,255,0.4); }
+  70%  { box-shadow: 0 0 0 14px rgba(0,240,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,240,255,0); }
+}
+.glow-ring { animation: glowRing 2s ease-out infinite; }
+
+/* ===== REDUCED MOTION — override new animations too ===== */
+@media (prefers-reduced-motion: reduce) {
+  .film-grain, .scanlines-hero { animation: none !important; }
+  .reveal-up { opacity: 1 !important; transform: none !important; }
+}
+
+/* ===== MOBILE PERFORMANCE OVERRIDES ===== */
+/* On touch devices, disable every heavy animation that isn't essential */
+@media (pointer: coarse), (max-width: 767px) {
+  /* Kill expensive infinite animations */
+  .pulse-glow { animation: none !important; box-shadow: 0 0 20px rgba(0,240,255,0.35) !important; }
+  .energy-pulse { animation: none !important; }
+  .neon-flicker { animation: none !important; }
+  .glow-ring { animation: none !important; }
+  .film-grain { display: none !important; }
+  .scanlines-hero { display: none !important; }
+
+  /* Disable rotating border — expensive @property animation */
+  .rotating-border::before { animation: none !important; }
+  .animated-border { animation: none !important; }
+  .animated-border::before { animation: none !important; }
+
+  /* Remove blur from glass — very GPU heavy on mobile */
+  .glass-strong { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(20,20,31,0.92) !important; }
+  .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(20,20,31,0.88) !important; }
+
+  /* Remove filter-based glow hovers — GPU intensive */
+  .hover-glow:hover { box-shadow: 0 0 20px rgba(0,240,255,0.2) !important; }
+
+  /* Simplify transforms on cards */
+  .depth-card { transition: none !important; }
+  .depth-card:hover { transform: none !important; }
+
+  /* Reduce transition durations globally */
+  *, *::before, *::after {
+    transition-duration: 0.15s !important;
+  }
+}
+
+/* ===== CONTENT VISIBILITY — skip rendering off-screen sections ===== */
+/* Massive scroll performance win on mobile */
+@media (pointer: coarse), (max-width: 767px) {
+  section {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+  }
+}
+
+/* ===== MOBILE TOUCH SCROLL PERFORMANCE ===== */
+* { -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-overflow-scrolling: touch; overscroll-behavior-y: none; }
+
+/* Promote heavy composited layers */
+.fixed { will-change: transform; }
+
+/* ═══════════════════════════════════════════════════
+   SPRINT 10 — CINEMATIC ADDITIONS
+   ═══════════════════════════════════════════════════ */
+
+/* ── Beam effect on primary CTA button ── */
+.beam-effect {
+  position: relative;
+  overflow: hidden;
+}
+.beam-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+  background-size: 200% 100%;
+  background-position: -200% 0;
+  transition: background-position 0s;
+}
+.beam-effect:hover::after {
+  background-position: 200% 0;
+  transition: background-position 0.55s ease;
+}
+
+/* ── Scanlines hero — tighter and more cinematic ── */
+.scanlines-hero {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.12) 3px,
+    rgba(0,0,0,0.12) 4px
+  );
+  pointer-events: none;
+}
+
+/* ── Typewriter cursor blink ── */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink { animation: cursorBlink 0.65s step-end infinite; }
+
+/* ── Preloader letter glow pulse ── */
+@keyframes letterGlowPulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(0,240,255,0.9), 0 0 50px rgba(0,240,255,0.4); }
+  50%       { text-shadow: 0 0 40px rgba(0,240,255,1), 0 0 90px rgba(0,240,255,0.6), 0 0 140px rgba(0,240,255,0.2); }
+}
+.letter-glow-pulse { animation: letterGlowPulse 2.5s ease-in-out infinite; }
+
+/* ── Hero background: kill hex-pattern blur from before ── */
+.hero-grid-line { will-change: transform; }
+
+/* ── Cinematic vignette on every page ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9980;
+  background: radial-gradient(ellipse 100% 90% at 50% 50%, transparent 55%, rgba(0,0,8,0.45) 100%);
+}
+
+/* Mobile: strip the extra vignette layer on mobile to save compositing */
+@media (pointer: coarse), (max-width: 767px) {
+  body::after { display: none; }
+}

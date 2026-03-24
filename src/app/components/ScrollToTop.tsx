@@ -1,0 +1,11 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router";
+
+export function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    // Use instant scroll — smooth scroll fights the page transition animation
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
+  return null;
+}
